@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="InteReal® – Ihr Immobilienprofi in Düsseldorf. Persönliche und diskrete Beratung beim Kauf, Verkauf und der Vermietung von Immobilien – regional und international seit 2017." />
+<meta name="theme-color" content="#0d0d0d" />
+<title>InteReal® – Ihr Immobilienprofi in Düsseldorf</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================
+   DESIGN TOKENS
+   ========================================= */
+:root{
+  --bg:           #0d0d0d;
+  --bg-soft:      #161616;
+  --bg-elevated:  #1c1c1c;
+  --line:         rgba(201, 168, 124, 0.18);
+  --line-strong:  rgba(201, 168, 124, 0.45);
+  --ink:          #f5f1ea;
+  --ink-mute:     #b8b3aa;
+  --ink-dim:      #8a857c;
+  --gold:         #c9a87c;
+  --gold-bright:  #e6c896;
+  --gold-deep:    #9b7d52;
+  --accent:       #c9a87c;
+  --danger:       #d96b5c;
+  --success:      #7ca97c;
+
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body:    "Manrope", system-ui, sans-serif;
+
+  --radius:       2px;
+  --radius-lg:    14px;
+  --shadow-soft:  0 30px 80px -30px rgba(0,0,0,.7);
+  --shadow-gold:  0 20px 60px -25px rgba(201,168,124,.35);
+
+  --container:    1240px;
+  --gutter:       clamp(20px, 4vw, 48px);
+
+  --ease:         cubic-bezier(.22,.61,.36,1);
+  --dur:          .6s;
+
+  /* Accessibility scale (set by JS) */
+  --a11y-font:    1;
+  --a11y-spacing: 1;
+}
+
+/* High contrast mode (set by JS) */
+html[data-a11y-contrast="high"]{
+  --bg:#000; --bg-soft:#000; --bg-elevated:#0a0a0a;
+  --ink:#fff; --ink-mute:#fff; --ink-dim:#e9e9e9;
+  --gold:#ffd57a; --gold-bright:#ffe7ad; --gold-deep:#ffd57a;
+  --line:rgba(255,213,122,.6); --line-strong:rgba(255,213,122,.9);
+}
+
+/* Reduced motion mode (set by JS or system) */
+html[data-a11y-motion="reduced"] *,
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Underline all links mode */
+html[data-a11y-links="underlined"] a{ text-decoration: underline !important; text-underline-offset: 3px; }
+
+/* =========================================
+   RESET + BASE
+   ========================================= */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  margin:0;
+  font-family: var(--font-body);
+  font-size: calc(16px * var(--a11y-font));
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  letter-spacing: calc(.005em * var(--a11y-spacing));
+}
+img,svg{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; transition: color .25s var(--ease); }
+a:hover{ color: var(--gold-bright); }
+button{ font:inherit; cursor:pointer; border:0; background:none; color:inherit; }
+ul{ list-style:none; padding:0; margin:0; }
+
+/* Focus styles — strong accessibility */
+:focus-visible{
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Skip to content link */
+.skip-link{
+  position:absolute; top:-100px; left:16px;
+  background:var(--gold); color:#000;
+  padding:14px 22px; font-weight:600;
+  z-index:9999; border-radius:4px;
+  transition: top .2s;
+}
+.skip-link:focus{ top:16px; }
+
+/* Selection */
+::selection{ background:var(--gold); color:#000; }
+
+/* Scrollbar */
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:var(--bg); }
+::-webkit-scrollbar-thumb{ background:var(--bg-elevated); border-left:1px solid var(--line); }
+::-webkit-scrollbar-thumb:hover{ background:var(--gold-deep); }
+
+/* =========================================
+   TYPOGRAPHY
+   ========================================= */
+h1,h2,h3,h4,h5{
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--ink);
+}
+h1{ font-size: clamp(2.8rem, 7vw, 6rem); }
+h2{ font-size: clamp(2.2rem, 5vw, 4rem); }
+h3{ font-size: clamp(1.6rem, 3vw, 2.4rem); }
+h4{ font-size: 1.4rem; }
+.serif-italic{ font-style: italic; color: var(--gold); }
+
+.eyebrow{
+  font-family: var(--font-body);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.eyebrow::before{
+  content:"";
+  width:38px; height:1px;
+  background: var(--gold);
+  display:inline-block;
+}
+
+p{ margin: 0 0 1em; color: var(--ink-mute); max-width: 62ch; }
+p.lead{ font-size: 1.18rem; color: var(--ink); max-width: 60ch; }
+
+/* =========================================
+   LAYOUT
+   ========================================= */
+.container{
+  width:100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+section{ padding: clamp(80px, 12vw, 160px) 0; position: relative; }
+
+/* =========================================
+   GRAIN OVERLAY
+   ========================================= */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  opacity: .04;
+  pointer-events:none;
+  z-index: 999;
+  mix-blend-mode: overlay;
+}
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+.nav{
+  position: fixed; top:0; left:0; right:0;
+  z-index: 100;
+  padding: 22px var(--gutter);
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all .4s var(--ease);
+  background: linear-gradient(180deg, rgba(13,13,13,.85) 0%, rgba(13,13,13,0) 100%);
+  backdrop-filter: blur(0px);
+}
+.nav.scrolled{
+  background: rgba(13,13,13,.92);
+  backdrop-filter: blur(20px);
+  padding: 14px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo{
+  display:flex; align-items:center; gap:12px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.nav-logo .mark{
+  width:36px; height:36px; border-radius:50%;
+  border:1px solid var(--gold);
+  display:grid; place-items:center;
+  font-family:var(--font-display);
+  font-size:1rem; color:var(--gold);
+  position:relative;
+  background: radial-gradient(circle at 30% 30%, rgba(201,168,124,.2), transparent 70%);
+}
+.nav-logo .mark::after{
+  content:""; position:absolute; inset:-4px;
+  border:1px solid var(--line); border-radius:50%;
+}
+.nav-logo sup{ color: var(--gold); font-size:.55em; }
+
+.nav-links{
+  display:flex; gap:34px; align-items:center;
+  font-size: .92rem; font-weight: 500;
+  letter-spacing: .02em;
+}
+.nav-links a{ position: relative; padding: 6px 0; }
+.nav-links a::after{
+  content:""; position:absolute; left:0; bottom:0;
+  width:100%; height:1px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .35s var(--ease);
+}
+.nav-links a:hover::after{ transform: scaleX(1); }
+
+.nav-cta{
+  padding: 11px 22px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: all .3s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.nav-cta::before{
+  content:""; position:absolute; inset:0;
+  background: var(--gold);
+  transform: translateY(101%);
+  transition: transform .4s var(--ease);
+  z-index:-1;
+}
+.nav-cta:hover{ color:#000; }
+.nav-cta:hover::before{ transform: translateY(0); }
+
+.nav-toggle{
+  display:none;
+  width:40px; height:40px;
+  flex-direction:column; justify-content:center; gap:5px;
+  align-items:flex-end;
+}
+.nav-toggle span{
+  display:block; width:24px; height:1.5px; background:var(--ink);
+  transition: all .3s var(--ease);
+}
+.nav-toggle span:nth-child(2){ width:18px; }
+
+/* Mobile menu — hidden on desktop by default */
+.mobile-menu{ display: none; }
+
+@media (max-width: 980px){
+  .nav-links, .nav-cta{ display:none; }
+  .nav-toggle{ display:flex; }
+  .nav-open .nav-toggle span:nth-child(1){ transform: translateY(7px) rotate(45deg); width:24px; }
+  .nav-open .nav-toggle span:nth-child(2){ opacity:0; }
+  .nav-open .nav-toggle span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); width:24px; }
+  .mobile-menu{
+    display:flex;
+    position: fixed; inset:0; background:var(--bg);
+    z-index:99; padding: 100px var(--gutter) 40px;
+    transform: translateX(100%);
+    transition: transform .5s var(--ease);
+    flex-direction:column; gap:24px;
+  }
+  .nav-open .mobile-menu{ transform: translateX(0); }
+  .mobile-menu a{
+    font-family:var(--font-display); font-size:2rem;
+    padding: 12px 0; border-bottom:1px solid var(--line);
+  }
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+.hero{
+  min-height: 100vh;
+  padding: 140px var(--gutter) 80px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 20%, rgba(201,168,124,.12), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 10% 80%, rgba(201,168,124,.06), transparent 60%),
+    linear-gradient(180deg, #0d0d0d 0%, #0a0a0a 100%);
+  z-index:-1;
+}
+.hero-bg::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity:.4;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+.hero-inner{
+  max-width: var(--container);
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+}
+.hero-meta{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom: 64px;
+  font-size:.78rem; letter-spacing:.2em; text-transform:uppercase;
+  color: var(--ink-dim);
+}
+.hero-meta .loc{ display:flex; align-items:center; gap:10px; }
+.hero-meta .loc::before{
+  content:""; width:6px; height:6px; border-radius:50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+  animation: pulse 2.4s infinite;
+}
+@keyframes pulse{
+  0%,100%{ opacity:1; transform:scale(1); }
+  50%{ opacity:.5; transform:scale(1.4); }
+}
+
+.hero-title{
+  font-size: clamp(3rem, 8.5vw, 8rem);
+  line-height: .95;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+}
+.hero-title .line{
+  display:block;
+  overflow:hidden;
+}
+.hero-title .line span{
+  display:inline-block;
+  transform: translateY(110%);
+  animation: rise .9s var(--ease) forwards;
+}
+.hero-title .line:nth-child(1) span{ animation-delay: .2s; }
+.hero-title .line:nth-child(2) span{ animation-delay: .35s; }
+.hero-title .line:nth-child(3) span{ animation-delay: .5s; }
+@keyframes rise{
+  to{ transform: translateY(0); }
+}
+
+.rotator{
+  display:inline-block;
+  position:relative;
+  color: var(--gold);
+  font-style: italic;
+  min-width: 7ch;
+}
+.rotator span{
+  display:inline-block;
+  position:absolute; left:0; top:0;
+  opacity:0;
+  transform: translateY(20px);
+  transition: all .6s var(--ease);
+  white-space:nowrap;
+}
+.rotator span.active{
+  opacity:1; transform:translateY(0);
+  position: relative;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 80px;
+  align-items:end;
+  margin-top: 40px;
+}
+.hero-sub{
+  font-size: 1.15rem;
+  color: var(--ink-mute);
+  max-width: 50ch;
+  line-height: 1.7;
+}
+.hero-cta-wrap{
+  display:flex; gap:16px; align-items:center;
+  margin-top: 32px;
+  flex-wrap:wrap;
+}
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 32px;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: all .35s var(--ease);
+  border: 1px solid transparent;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary{
+  background: var(--gold);
+  color: #000;
+}
+.btn-primary:hover{
+  background: var(--gold-bright);
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+.btn-ghost{
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.btn-ghost:hover{
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.btn svg{ width:16px; height:16px; transition: transform .3s var(--ease); }
+.btn:hover svg{ transform: translateX(4px); }
+
+.hero-stats{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.hero-stats .stat .num{
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stats .stat .lbl{
+  font-size: .75rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+@media (max-width: 820px){
+  .hero-grid{ grid-template-columns:1fr; gap:40px; }
+  .hero-stats{ grid-template-columns: repeat(3, 1fr); gap:14px; }
+}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute; bottom:30px; left:50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction:column; align-items:center; gap:10px;
+  font-size:.7rem; letter-spacing:.3em; text-transform:uppercase;
+  color: var(--ink-dim);
+}
+.scroll-hint::after{
+  content:""; width:1px; height:50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scroll-fall 2.2s var(--ease) infinite;
+}
+@keyframes scroll-fall{
+  0%{ transform: scaleY(0); transform-origin: top; }
+  50%{ transform: scaleY(1); transform-origin: top; }
+  51%{ transform-origin: bottom; }
+  100%{ transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* =========================================
+   SECTION HEADER
+   ========================================= */
+.sec-head{
+  display:grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  margin-bottom: 80px;
+  align-items: end;
+}
+.sec-head .left .eyebrow{ margin-bottom: 24px; }
+.sec-head h2{ max-width: 14ch; }
+.sec-head .right p{ font-size: 1.05rem; line-height:1.8; }
+@media (max-width: 820px){
+  .sec-head{ grid-template-columns:1fr; gap:24px; margin-bottom:50px; }
+}
+
+/* =========================================
+   ABOUT
+   ========================================= */
+.about{
+  background: var(--bg);
+  position: relative;
+}
+.about::before{
+  content:"InteReal";
+  position:absolute;
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 22vw, 22rem);
+  font-style: italic;
+  color: var(--bg-elevated);
+  bottom: -50px; right: -30px;
+  pointer-events:none;
+  line-height: 1;
+  z-index: 0;
+  font-weight: 300;
+}
+.about > .container{ position:relative; z-index:1; }
+
+.feature-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  margin-top: 60px;
+}
+.feature{
+  background: var(--bg);
+  padding: 50px 36px;
+  transition: background .4s var(--ease);
+  position: relative;
+}
+.feature:hover{ background: var(--bg-soft); }
+.feature .num{
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 1.2rem;
+  font-style: italic;
+  margin-bottom: 28px;
+  display:flex; align-items:center; gap:14px;
+}
+.feature .num::after{
+  content:""; flex:1; height:1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+.feature h3{ font-size: 1.7rem; margin-bottom: 16px; }
+.feature p{ font-size:.95rem; margin:0; }
+@media (max-width: 820px){
+  .feature-grid{ grid-template-columns:1fr; }
+}
+
+/* =========================================
+   TIMELINE
+   ========================================= */
+.timeline{
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.tl-track{
+  position: relative;
+  padding-left: 40px;
+}
+.tl-track::before{
+  content:""; position:absolute;
+  top: 0; bottom: 0; left: 7px;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--gold) 10%, var(--gold) 90%, transparent);
+}
+.tl-item{
+  position:relative;
+  padding: 30px 0 30px 60px;
+  border-bottom: 1px solid var(--line);
+}
+.tl-item:last-child{ border-bottom:0; }
+.tl-item::before{
+  content:""; position:absolute;
+  left: -39px; top: 40px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 0 6px var(--bg-soft);
+  transition: all .3s var(--ease);
+}
+.tl-item:hover::before{ background: var(--gold); box-shadow: 0 0 0 6px var(--bg-soft), 0 0 25px var(--gold); }
+.tl-year{
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  color: var(--gold);
+  line-height: 1; margin-bottom: 8px;
+  font-style: italic;
+}
+.tl-title{
+  font-family: var(--font-body);
+  font-size: .85rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+.tl-item p{ font-size:.97rem; max-width: 70ch; }
+
+/* =========================================
+   SERVICES
+   ========================================= */
+.services-grid{
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+}
+.svc{
+  grid-column: span 2;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: all .4s var(--ease);
+  min-height: 320px;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.svc:hover{
+  border-color: var(--line-strong);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+}
+.svc.span-3{ grid-column: span 3; }
+.svc.span-6{ grid-column: span 6; min-height: 240px; }
+.svc-icon{
+  width: 56px; height: 56px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display:grid; place-items:center;
+  color: var(--gold);
+  margin-bottom: 28px;
+  transition: all .3s var(--ease);
+}
+.svc:hover .svc-icon{
+  background: var(--gold); color: #000;
+  transform: rotate(45deg);
+}
+.svc-icon svg{ width:24px; height:24px; transition: transform .3s var(--ease); }
+.svc:hover .svc-icon svg{ transform: rotate(-45deg); }
+.svc h3{ font-size: 1.6rem; margin-bottom: 12px; }
+.svc p{ font-size:.93rem; }
+.svc .svc-arrow{
+  align-self: flex-end;
+  width: 36px; height: 36px;
+  border-radius: 50%; border: 1px solid var(--line);
+  display:grid; place-items:center;
+  margin-top: 20px;
+  transition: all .3s var(--ease);
+  color: var(--gold);
+}
+.svc:hover .svc-arrow{ background: var(--gold); color:#000; border-color:var(--gold); transform: rotate(-45deg); }
+
+/* Wide service card (span-6) — responsive button layout */
+.svc-wide{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+}
+.svc-wide-cta{
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 720px){
+  .svc-wide{
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .svc-wide-cta{
+    white-space: normal;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 980px){
+  .services-grid{ grid-template-columns:1fr; }
+  .svc, .svc.span-3, .svc.span-6{ grid-column: span 1; }
+}
+
+/* =========================================
+   PROCESS / WHY
+   ========================================= */
+.why{
+  background: var(--bg);
+  position: relative;
+}
+.pillars{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+  margin-top: 80px;
+}
+.pillar{
+  text-align: left;
+  position: relative;
+}
+.pillar .icon-large{
+  width: 100%;
+  height: 200px;
+  display:grid; place-items:center;
+  margin-bottom: 32px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+.pillar .icon-large::before{
+  content:""; position:absolute; inset:0;
+  background: radial-gradient(circle at center, rgba(201,168,124,.08), transparent 70%);
+}
+.pillar .icon-large svg{
+  width: 80px; height: 80px;
+  color: var(--gold);
+  transition: transform .5s var(--ease);
+  position:relative;
+}
+.pillar:hover .icon-large svg{ transform: scale(1.1) rotate(8deg); }
+.pillar h3{
+  font-size: 1.8rem;
+  margin-bottom: 14px;
+}
+.pillar p{ font-size:.97rem; }
+@media (max-width: 820px){ .pillars{ grid-template-columns:1fr; gap:40px; } }
+
+/* =========================================
+   CONTACT / CTA BLOCK
+   ========================================= */
+.contact{
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.contact::before{
+  content:""; position:absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,124,.15), transparent 60%);
+  top: -200px; right: -200px;
+  pointer-events:none;
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: start;
+  position: relative;
+}
+.contact h2{ margin-bottom: 24px; }
+.contact-info{
+  display: grid; gap: 24px;
+  margin-top: 40px;
+}
+.contact-info .row{
+  display:flex; gap: 20px; align-items: flex-start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.contact-info .row:last-child{ border-bottom: 0; }
+.contact-info .row .ic{
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--gold);
+}
+.contact-info .row .ic svg{ width: 18px; height: 18px; }
+.contact-info .row .lbl{
+  font-size:.72rem; letter-spacing:.2em; text-transform:uppercase;
+  color: var(--ink-dim); margin-bottom: 4px;
+}
+.contact-info .row .val{
+  font-family: var(--font-display);
+  font-size: 1.3rem; color: var(--ink);
+}
+.contact-info .row .val a:hover{ color: var(--gold); }
+.contact-info .row p.val{ font-family: var(--font-body); font-size: 1rem; color: var(--ink); margin:0; }
+
+/* Contact form */
+.form-card{
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 40px;
+  position: relative;
+}
+.form-card h3{ margin-bottom: 28px; font-size: 1.6rem; }
+.field{ margin-bottom: 22px; }
+.field label{
+  display:block;
+  font-size:.78rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.field label .req{ color: var(--gold); }
+.field input,
+.field textarea,
+.field select{
+  width:100%;
+  background: transparent;
+  border: 0; border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color .3s var(--ease);
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus{
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+.field textarea{ resize: vertical; min-height: 100px; }
+.field select{ appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c9a87c'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position: right center; background-size: 20px; padding-right: 26px; }
+.field-row{ display:grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 600px){ .field-row{ grid-template-columns: 1fr; } }
+
+.checkbox-field{
+  display:flex; gap: 12px; align-items: flex-start;
+  margin: 24px 0;
+  font-size:.85rem;
+  color: var(--ink-mute);
+  line-height: 1.5;
+}
+.checkbox-field input[type="checkbox"]{
+  appearance: none;
+  flex-shrink:0;
+  width:18px; height:18px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  margin-top: 2px;
+  transition: all .2s var(--ease);
+}
+.checkbox-field input[type="checkbox"]:checked{
+  background: var(--gold); border-color: var(--gold);
+}
+.checkbox-field input[type="checkbox"]:checked::after{
+  content:"✓"; position:absolute;
+  inset:0; display:grid; place-items:center;
+  color:#000; font-size:13px; font-weight: 700;
+}
+.checkbox-field a{ color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
+.form-submit{ width:100%; justify-content: center; }
+
+@media (max-width: 980px){
+  .contact-grid{ grid-template-columns: 1fr; gap: 50px; }
+  .form-card{ padding: 30px 24px; }
+}
+
+/* =========================================
+   PARTNERS / TRUST
+   ========================================= */
+.trust{
+  background: var(--bg);
+  padding: 80px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.trust-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+.trust-item{
+  text-align: center;
+  padding: 24px;
+  border-right: 1px solid var(--line);
+}
+.trust-item:last-child{ border-right: 0; }
+.trust-item .badge-num{
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-style: italic;
+  color: var(--gold);
+  line-height: 1;
+}
+.trust-item .badge-lbl{
+  margin-top: 12px;
+  font-size: .78rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+@media (max-width: 820px){
+  .trust-grid{ grid-template-columns: repeat(2, 1fr); }
+  .trust-item{ border-right: 0; }
+}
+
+/* =========================================
+   NEWS
+   ========================================= */
+.news-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.news-card{
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  padding: 32px;
+  transition: all .3s var(--ease);
+  cursor: pointer;
+  display:flex; flex-direction:column;
+  min-height: 280px;
+}
+.news-card:hover{
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+.news-date{
+  font-size: .75rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.news-date::before{ content:""; width: 24px; height:1px; background: var(--gold); }
+.news-card h3{ font-size: 1.5rem; flex: 1; margin-bottom: 16px; }
+.news-card .read-more{
+  color: var(--gold);
+  font-size: .85rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: auto;
+}
+@media (max-width: 820px){
+  .news-grid{ grid-template-columns:1fr; }
+}
+
+/* =========================================
+   LEGAL SECTION (Impressum + Datenschutz)
+   ========================================= */
+.legal{
+  background: var(--bg-soft);
+  padding: 100px 0;
+  border-top: 1px solid var(--line);
+}
+.legal-tabs{
+  display:flex; gap: 12px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.legal-tab{
+  padding: 14px 22px;
+  font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-dim);
+  border-bottom: 2px solid transparent;
+  transition: all .3s var(--ease);
+  font-weight: 600;
+}
+.legal-tab.active{
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+.legal-tab:hover:not(.active){ color: var(--ink); }
+.legal-panel{ display:none; max-width: 900px; }
+.legal-panel.active{ display:block; }
+.legal-panel h3{ font-size: 1.6rem; margin: 32px 0 14px; color: var(--gold); }
+.legal-panel h3:first-child{ margin-top: 0; }
+.legal-panel h4{ font-size: 1.05rem; font-family: var(--font-body); font-weight: 700; margin: 20px 0 8px; color: var(--ink); }
+.legal-panel p, .legal-panel li{
+  font-size: .95rem; line-height: 1.75; color: var(--ink-mute);
+  margin-bottom: .9em;
+}
+.legal-panel ul{ list-style: none; padding-left: 0; margin-bottom: 1.2em; }
+.legal-panel ul li{ padding-left: 22px; position: relative; }
+.legal-panel ul li::before{
+  content: "—"; position: absolute; left: 0; color: var(--gold);
+}
+.legal-panel strong{ color: var(--ink); font-weight: 600; }
+.legal-panel a{ color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.legal-panel .imp-block{
+  padding: 22px 26px;
+  background: var(--bg);
+  border-left: 2px solid var(--gold);
+  margin: 20px 0;
+}
+.legal-panel .imp-block p{ margin-bottom: .4em; }
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer{
+  background: #080808;
+  padding: 80px 0 30px;
+  border-top: 1px solid var(--line);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+.footer h4{
+  font-family: var(--font-body);
+  font-size: .75rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+.footer-brand h2{
+  font-size: 2rem;
+  font-family: var(--font-display);
+  margin-bottom: 14px;
+}
+.footer-brand h2 sup{ font-size:.5em; color: var(--gold); }
+.footer-brand p{ font-size:.92rem; max-width: 38ch; }
+.footer-list{ display: grid; gap: 12px; }
+.footer-list a{ font-size: .9rem; color: var(--ink-mute); }
+.footer-list a:hover{ color: var(--gold); }
+.footer-contact p{ font-size: .9rem; margin: 0 0 8px; }
+.footer-contact .accent{ color: var(--gold); }
+.socials{
+  display:flex; gap: 14px;
+  margin-top: 24px;
+}
+.socials a{
+  width: 40px; height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--ink-mute);
+  transition: all .3s var(--ease);
+}
+.socials a:hover{
+  background: var(--gold); color: #000; border-color: var(--gold);
+  transform: translateY(-2px);
+}
+.socials svg{ width: 16px; height: 16px; }
+
+.footer-bottom{
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .82rem;
+  color: var(--ink-dim);
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-bottom .legal-links{
+  display:flex; gap: 24px; flex-wrap: wrap;
+}
+.footer-bottom .legal-links a:hover{ color: var(--gold); }
+
+@media (max-width: 820px){
+  .footer-grid{ grid-template-columns: 1fr 1fr; gap: 40px; }
+  .footer-brand{ grid-column: span 2; }
+}
+@media (max-width: 480px){
+  .footer-grid{ grid-template-columns: 1fr; }
+  .footer-brand{ grid-column: span 1; }
+}
+
+/* =========================================
+   COOKIE BANNER (DSGVO)
+   ========================================= */
+.cookie-banner{
+  position: fixed;
+  bottom: 20px; left: 20px; right: 20px;
+  max-width: 480px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--gold);
+  padding: 28px;
+  z-index: 1000;
+  box-shadow: var(--shadow-soft);
+  transform: translateY(150%);
+  transition: transform .5s var(--ease);
+}
+.cookie-banner.show{ transform: translateY(0); }
+.cookie-banner h3{
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+.cookie-banner p{
+  font-size: .88rem;
+  margin-bottom: 18px;
+}
+.cookie-options{ display: grid; gap: 10px; margin-bottom: 18px; }
+.cookie-option{
+  display: flex; align-items: center; gap: 12px;
+  font-size:.85rem; color: var(--ink);
+}
+.cookie-option input{
+  appearance: none;
+  width: 38px; height: 22px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  position: relative; cursor: pointer;
+  transition: all .25s var(--ease);
+}
+.cookie-option input::after{
+  content:""; position: absolute;
+  top: 2px; left: 2px;
+  width: 16px; height: 16px;
+  background: var(--ink-mute);
+  border-radius: 50%;
+  transition: all .25s var(--ease);
+}
+.cookie-option input:checked{ background: var(--gold); border-color: var(--gold); }
+.cookie-option input:checked::after{ left: 18px; background: #000; }
+.cookie-option input:disabled{ opacity: .6; cursor: not-allowed; }
+.cookie-actions{ display: flex; gap: 12px; flex-wrap: wrap; }
+.cookie-actions .btn{ padding: 12px 18px; font-size: .75rem; flex:1; min-width: 120px; }
+
+/* =========================================
+   ACCESSIBILITY WIDGET (Bedienungshilfe)
+   ========================================= */
+.a11y-toggle{
+  position: fixed;
+  bottom: 20px; right: 20px;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #000;
+  display: grid; place-items: center;
+  z-index: 998;
+  box-shadow: var(--shadow-gold);
+  transition: all .3s var(--ease);
+}
+.a11y-toggle:hover{ transform: scale(1.08); background: var(--gold-bright); }
+.a11y-toggle svg{ width: 28px; height: 28px; }
+
+.a11y-panel{
+  position: fixed;
+  bottom: 90px; right: 20px;
+  width: 320px;
+  max-width: calc(100vw - 40px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--gold);
+  padding: 26px;
+  z-index: 999;
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  transform: translateY(20px) scale(.95);
+  pointer-events: none;
+  transition: all .35s var(--ease);
+}
+.a11y-panel.open{
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.a11y-panel h3{
+  font-family: var(--font-display);
+  font-size: 1.4rem; margin-bottom: 6px;
+}
+.a11y-panel .sub{
+  font-size: .78rem; letter-spacing:.15em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 22px;
+}
+.a11y-option{
+  display: grid; gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.a11y-option:last-child{ border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+.a11y-option-head{
+  display:flex; justify-content: space-between; align-items: center;
+  font-size: .9rem; font-weight: 600;
+}
+.a11y-control{ display: flex; gap: 6px; flex-wrap: wrap; }
+.a11y-btn{
+  flex: 1; min-width: 50px;
+  padding: 9px 12px;
+  font-size: .78rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-mute);
+  transition: all .2s var(--ease);
+  font-weight: 500;
+}
+.a11y-btn.active{
+  background: var(--gold); border-color: var(--gold); color: #000;
+}
+.a11y-btn:hover:not(.active){ border-color: var(--gold); color: var(--ink); }
+.a11y-reset{
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px;
+  font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-weight: 600;
+  transition: all .2s var(--ease);
+}
+.a11y-reset:hover{ background: var(--gold); color:#000; border-color: var(--gold); }
+
+/* =========================================
+   ANIMATIONS — Intersection Observer
+   ========================================= */
+.fade-up{
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+}
+.fade-up.inview{ opacity: 1; transform: translateY(0); }
+.fade-up.delay-1{ transition-delay: .1s; }
+.fade-up.delay-2{ transition-delay: .2s; }
+.fade-up.delay-3{ transition-delay: .3s; }
+.fade-up.delay-4{ transition-delay: .4s; }
+
+/* =========================================
+   PRINT
+   ========================================= */
+@media print {
+  .nav, .cookie-banner, .a11y-toggle, .a11y-panel, .scroll-hint{ display: none !important; }
+  body{ background: #fff; color: #000; }
+  *{ color: #000 !important; background: #fff !important; }
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
+
+<!-- =========================================
+     NAVIGATION
+     ========================================= -->
+<header class="nav" id="nav" role="banner">
+  <a href="#" class="nav-logo" aria-label="InteReal Startseite">
+    <span class="mark" aria-hidden="true">IR</span>
+    <span>InteReal<sup>®</sup></span>
+  </a>
+  <nav class="nav-links" aria-label="Hauptnavigation">
+    <a href="#about">Über uns</a>
+    <a href="#timeline">Geschichte</a>
+    <a href="#services">Leistungen</a>
+    <a href="#properties">Immobilien</a>
+    <a href="#news">News</a>
+    <a href="#contact">Kontakt</a>
+  </nav>
+  <a href="#contact" class="nav-cta">Beratung anfragen</a>
+  <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" id="navToggle">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="mobile-menu" aria-label="Mobile Navigation">
+  <a href="#about">Über uns</a>
+  <a href="#timeline">Geschichte</a>
+  <a href="#services">Leistungen</a>
+  <a href="#properties">Immobilien</a>
+  <a href="#news">News</a>
+  <a href="#contact">Kontakt</a>
+  <a href="#contact" class="nav-cta" style="display:inline-flex; margin-top:20px;">Beratung anfragen</a>
+</nav>
+
+<main id="main">
+
+<!-- =========================================
+     HERO
+     ========================================= -->
+<section class="hero" aria-label="Willkommen bei InteReal">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <div class="loc">Düsseldorf · seit 2017</div>
+      <div>InteReal® GmbH &amp; Co. KG</div>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line"><span>Persönlich.</span></span>
+      <span class="line"><span>Diskret. Beim</span></span>
+      <span class="line"><span class="rotator" aria-live="polite">
+        <span class="active">Verkauf.</span>
+        <span>Kauf.</span>
+        <span>Vermieten.</span>
+      </span></span>
+    </h1>
+
+    <div class="hero-grid">
+      <div>
+        <p class="hero-sub">
+          Wir helfen Ihnen persönlich und diskret beim Verkauf, Kauf und der Vermietung Ihrer Immobilie – zu besten Konditionen. Immobilienexperten für Markt und Menschen, regional und international.
+        </p>
+        <div class="hero-cta-wrap">
+          <a href="#contact" class="btn btn-primary">
+            Kostenlose Beratung
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#services" class="btn btn-ghost">Leistungen entdecken</a>
+        </div>
+      </div>
+
+      <div class="hero-stats" role="list">
+        <div class="stat" role="listitem">
+          <div class="num"><span class="count" data-target="8">0</span>+</div>
+          <div class="lbl">Jahre am Markt</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="num"><span class="count" data-target="100">0</span>+</div>
+          <div class="lbl">Transaktionen</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="num"><span class="count" data-target="2">0</span></div>
+          <div class="lbl">Standorte</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">Scrollen</div>
+</section>
+
+<!-- =========================================
+     ABOUT
+     ========================================= -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left fade-up">
+        <div class="eyebrow">Über uns</div>
+        <h2>Immobilien <span class="serif-italic">lokal</span> und international</h2>
+      </div>
+      <div class="right fade-up delay-1">
+        <p class="lead">Jeder Immobilienmarkt ist anders und jeder Kunde hat individuelle Vorstellungen. Nur wer beide Elemente versteht, makelt erfolgreich und kann die Wünsche von Eigentümern wie Interessenten optimal umsetzen.</p>
+        <p>InteReal® wurde 2017 von Vivien Mann und Oleg Korolev gegründet. In einem Büro für Privatkunden und für das internationale Bauträgergeschäft an prominentem Standort im Düsseldorfer Zoo-Viertel finden Kaufinteressenten persönliche Beratung – und Verkäufer eine professionelle, umfassende und zielorientierte Begleitung durch erfahrene, wirtschaftsnahe Experten.</p>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature fade-up">
+        <div class="num">01 / Regional &amp; Weltweit</div>
+        <h3>Vor Ort verwurzelt</h3>
+        <p>Düsseldorf-Mitte als Heimatbasis, ein europaweites Netzwerk in Spanien, der Schweiz und darüber hinaus. Wir kennen die Region wie unsere Westentasche.</p>
+      </article>
+      <article class="feature fade-up delay-1">
+        <div class="num">02 / Individuelle Beratung</div>
+        <h3>Persönlich &amp; diskret</h3>
+        <p>Jede Immobilie ist einzigartig — genauso wie unsere Beratung. Ein fester Ansprechpartner begleitet Sie von der ersten Besichtigung bis zur Schlüsselübergabe.</p>
+      </article>
+      <article class="feature fade-up delay-2">
+        <div class="num">03 / Marktkenntnisse</div>
+        <h3>Insider Wissen</h3>
+        <p>Über 100 erfolgreiche Transaktionen, präzise Wertermittlung, datenbasierte Marktanalysen und ein vielsprachiges Team — das ist InteReal.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     TIMELINE
+     ========================================= -->
+<section class="timeline" id="timeline">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left fade-up">
+        <div class="eyebrow">Unsere Geschichte</div>
+        <h2>Eine <span class="serif-italic">Erfolgs&shy;geschichte</span></h2>
+      </div>
+      <div class="right fade-up delay-1">
+        <p>Von der Gründung im November 2017 als Franchise­nehmer des internationalen RE/MAX-Netzwerks bis zur völlig unabhängigen InteReal® GmbH &amp; Co. KG – eine Geschichte aus Wachstum, Vertrauen und Beständigkeit.</p>
+      </div>
+    </div>
+
+    <div class="tl-track">
+      <div class="tl-item fade-up">
+        <div class="tl-year">2017</div>
+        <div class="tl-title">Gründung</div>
+        <p>Die Erfolgsgeschichte beginnt mit der Gründung im November 2017. Mit dem ersten Büro auf der Rethelstraße, zwei arbeitenden Partnern, einer Assistentin und einem kleinen Kundenstamm starten wir – und entwickeln uns seitdem stetig weiter.</p>
+      </div>
+
+      <div class="tl-item fade-up">
+        <div class="tl-year">2018</div>
+        <div class="tl-title">Neue Geschäftsbereiche</div>
+        <p>Kundenstamm und Netzwerk wachsen von Anfang an stark – auch die Zahl der Lizenzmakler nimmt kontinuierlich zu. Ein Vertrauensbeweis nach innen wie nach außen.</p>
+      </div>
+
+      <div class="tl-item fade-up">
+        <div class="tl-year">2019</div>
+        <div class="tl-title">Zweiter Standort</div>
+        <p>Das Team wächst auf über 10 Kolleginnen und Kollegen. Mit Stolz eröffnen wir einen weiteren Standort in Düsseldorf-Bilk und werden so noch besser für unsere Kundinnen und Kunden erreichbar.</p>
+      </div>
+
+      <div class="tl-item fade-up">
+        <div class="tl-year">2020</div>
+        <div class="tl-title">Über 100 Transaktionen</div>
+        <p>Mit der Eröffnung des zweiten Maklergeschäfts für internationale Bauträger entsteht eine echte Alleinstellung. Über 100 verkaufte Objekte – lokal, regional und international.</p>
+      </div>
+
+      <div class="tl-item fade-up">
+        <div class="tl-year">2021</div>
+        <div class="tl-title">Geschäft in schwierigen Zeiten</div>
+        <p>Trotz Corona ein erfolgreiches Jahr: Neue Partnerschaften mit großen Bauträgern in Spanien und der Schweiz ergänzen das schlüsselfertige Wohnungs- und Häusergeschäft.</p>
+      </div>
+
+      <div class="tl-item fade-up">
+        <div class="tl-year">2022</div>
+        <div class="tl-title">Mehr sein als scheinen</div>
+        <p>Nach 5 Jahren bei RE/MAX wagen wir den Schritt in die völlig unabhängige unternehmerische Tätigkeit – und schließen das Jahr trotz politischer Turbulenzen mit positiven Ergebnissen ab.</p>
+      </div>
+
+      <div class="tl-item fade-up">
+        <div class="tl-year">2023</div>
+        <div class="tl-title">Ein schwieriges Jahr</div>
+        <p>Sprunghafte Zinssteigerung von 1 % auf 4,5 % und Diskussionen ums Gebäude­energie­gesetz (GEG) verändern den Markt. Wir bleiben Ihr verlässlicher Partner.</p>
+      </div>
+
+      <div class="tl-item fade-up">
+        <div class="tl-year">2024</div>
+        <div class="tl-title">Der Druck lässt nach</div>
+        <p>Seit Juli 2024 normalisiert sich die Situation. Aus dem Verkäufer- wird ein Käufermarkt. Der explodierende Mietmarkt macht die Wohnungsvermittlung zur Stütze des Geschäfts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     SERVICES
+     ========================================= -->
+<section class="why" id="services">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left fade-up">
+        <div class="eyebrow">Leistungen</div>
+        <h2>Unterstützung in <span class="serif-italic">allen</span> Bereichen</h2>
+      </div>
+      <div class="right fade-up delay-1">
+        <p>Die Immobilienvermittlung ist unsere Kernkompetenz. Doch wir wissen auch in anderen Bereichen zu überzeugen: Hausbau, Sanierung, Umbau, Finanzierung – wir stellen Ihnen unser erprobtes Netzwerk an starken Partnern zur Verfügung.</p>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <article class="svc span-3 fade-up">
+        <div>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+          </div>
+          <h3>Service für Verkäufer</h3>
+          <p>Kompetente Markt- und Objektanalyse, präzise Verkehrswert­ermittlung und zielgruppen­orientierte Vermarktungs­strategien – die Grundlage unserer erfolgreichen Arbeit.</p>
+        </div>
+        <a href="#contact" class="svc-arrow" aria-label="Mehr zu Service für Verkäufer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+
+      <article class="svc span-3 fade-up delay-1">
+        <div>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Wahrer Wert Ihrer Immobilie</h3>
+          <p>Persönliche Objekt­inspektion, Sichtung aller relevanten Unterlagen und Vergleichs­wert-Analyse für eine möglichst präzise Wert­einschätzung im aktuellen Markt.</p>
+        </div>
+        <a href="#contact" class="svc-arrow" aria-label="Mehr zu Immobilien­bewertung">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+
+      <article class="svc span-2 fade-up">
+        <div>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+          </div>
+          <h3>Wohnungs&shy;renovierung</h3>
+          <p>Begleitung durch den gesamten Renovierungs­prozess – mit professionellen Handwerkern für jede Arbeit.</p>
+        </div>
+        <a href="#contact" class="svc-arrow" aria-label="Mehr zur Renovierung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </article>
+
+      <article class="svc span-2 fade-up delay-1">
+        <div>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Baumaßnahmen</h3>
+          <p>Begleitung bei Baumaß­nahmen gehört zu unserer täglichen Arbeit – von Bauplanung bis Übergabe.</p>
+        </div>
+        <a href="#contact" class="svc-arrow" aria-label="Mehr zu Baubegleitung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </article>
+
+      <article class="svc span-2 fade-up delay-2">
+        <div>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>Nießbrauchsrecht</h3>
+          <p>Fragen zum Nießbrauchs­recht? Wir beraten Sie umfassend zu allen rechtlichen und steuer­lichen Aspekten.</p>
+        </div>
+        <a href="#contact" class="svc-arrow" aria-label="Mehr zum Nießbrauchsrecht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </article>
+
+      <article class="svc span-6 fade-up">
+        <div class="svc-wide">
+          <div>
+            <div class="svc-icon" style="margin-bottom:20px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+            </div>
+            <h3>Immobilien vermieten mit InteReal</h3>
+            <p>Mietverhältnis, Kaution und alle rechtlichen Fragen – wir beraten Sie umfassend zu Mietrechtsgesetz, Steuern, Weitergabe und Untervermietung. Damit Sie sich entspannt zurücklehnen können.</p>
+          </div>
+          <a href="#contact" class="btn btn-ghost svc-wide-cta">Jetzt kostenlos beraten lassen</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     TRUST / STATS
+     ========================================= -->
+<section class="trust" aria-label="Vertrauen in Zahlen">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item fade-up">
+        <div class="badge-num">2017</div>
+        <div class="badge-lbl">Gegründet</div>
+      </div>
+      <div class="trust-item fade-up delay-1">
+        <div class="badge-num">100+</div>
+        <div class="badge-lbl">Transaktionen</div>
+      </div>
+      <div class="trust-item fade-up delay-2">
+        <div class="badge-num">2</div>
+        <div class="badge-lbl">Standorte D&uuml;sseldorf</div>
+      </div>
+      <div class="trust-item fade-up delay-3">
+        <div class="badge-num">EU</div>
+        <div class="badge-lbl">Netzwerk Europa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     WHY / PILLARS
+     ========================================= -->
+<section class="why" id="properties">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left fade-up">
+        <div class="eyebrow">Warum InteReal</div>
+        <h2>Drei <span class="serif-italic">Säulen</span> Ihres Erfolgs</h2>
+      </div>
+      <div class="right fade-up delay-1">
+        <p>Eine Investition in die Wunschimmobilie ist eine Investition in ein besseres Leben. Vertrauen Sie unseren Experten – mit über 8 Jahren am Standort Düsseldorf, qualifizierten Fachleuten und einem europaweiten Inhaber-Netzwerk.</p>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar fade-up">
+        <div class="icon-large">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>Regional &amp; Weltweit</h3>
+        <p>Düsseldorf ist unser Zuhause. Spanien, die Schweiz und das europaweite Inhaber-Netzwerk sind unsere Reichweite. Lokale Expertise mit internationalem Horizont.</p>
+      </div>
+
+      <div class="pillar fade-up delay-1">
+        <div class="icon-large">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Individuelle Beratung</h3>
+        <p>Persönlich, diskret, auf Augenhöhe. Ein fester Ansprechpartner mit viel Erfahrung und Sachwissen begleitet Sie durch jede Etappe – vom Erstgespräch bis zum Notartermin.</p>
+      </div>
+
+      <div class="pillar fade-up delay-2">
+        <div class="icon-large">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 6-6"/></svg>
+        </div>
+        <h3>Insider Marktkenntnisse</h3>
+        <p>Marktnähe, präzise Analysen und tiefes Verständnis für den Düsseldorfer Immobilienmarkt. Wir kennen Trends, bevor sie welche werden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     NEWS
+     ========================================= -->
+<section class="why" id="news" style="border-top: 1px solid var(--line);">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left fade-up">
+        <div class="eyebrow">Neuigkeiten</div>
+        <h2>Aktuelle <span class="serif-italic">Nachrichten</span></h2>
+      </div>
+      <div class="right fade-up delay-1">
+        <p>Aktuelle Entwicklungen aus der Immobilienbranche, neue Partnerschaften und Einblicke in unsere internationalen Märkte.</p>
+      </div>
+    </div>
+
+    <div class="news-grid">
+      <article class="news-card fade-up">
+        <div class="news-date">Januar 2024</div>
+        <h3>Top Urlaubs– und Reiseziel 2024: Spanien</h3>
+        <p>Warum Spanien nicht nur als Urlaubsziel, sondern auch als Investitions­standort begehrt ist.</p>
+        <span class="read-more">Weiterlesen →</span>
+      </article>
+
+      <article class="news-card fade-up delay-1">
+        <div class="news-date">Dezember 2022</div>
+        <h3>InteReal® BauRegie</h3>
+        <p>Unser neuer Service: Volle Begleitung bei Bauprojekten von der Planung bis zur Schlüssel­übergabe.</p>
+        <span class="read-more">Weiterlesen →</span>
+      </article>
+
+      <article class="news-card fade-up delay-2">
+        <div class="news-date">Dezember 2022</div>
+        <h3>Neue Lizenzmakler:innen bei InteReal®</h3>
+        <p>Wir wachsen weiter: Unser Team verstärkt sich um qualifizierte Lizenzmakler:innen für Düsseldorf.</p>
+        <span class="read-more">Weiterlesen →</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     CONTACT
+     ========================================= -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="eyebrow">Kontakt</div>
+        <h2 style="margin-top:24px;">Wir sind <span class="serif-italic">für Sie da</span></h2>
+        <p class="lead">Eine Investition in die Wunschimmobilie ist eine Investition in ein besseres Leben. Sprechen Sie uns an und machen Sie den ersten Schritt in eine glückliche Zukunft mit einer Immobilie von InteReal.</p>
+
+        <div class="contact-info">
+          <div class="row">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="lbl">Adresse</div>
+              <p class="val">InteReal® GmbH &amp; Co. KG<br/>
+              Firmensitz: Rethelstraße 123<br/>
+              Verkaufs-/Vermietungsbüro: Rethelstraße 100<br/>
+              40237 Düsseldorf</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="lbl">Telefon</div>
+              <div class="val"><a href="tel:+4921168785449">+49 (0) 211 68 78 54 49</a></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+            </div>
+            <div>
+              <div class="lbl">E-Mail</div>
+              <div class="val"><a href="mailto:oleg.korolev@intereal.de">oleg.korolev@intereal.de</a></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div>
+              <div class="lbl">Öffnungszeiten</div>
+              <p class="val"><strong>Mo–Fr:</strong> 09:30 – 18:00 Uhr<br/>
+              <strong>Samstag:</strong> 10:00 – 13:00 Uhr<br/>
+              <span style="color:var(--ink-dim);">und nach Vereinbarung</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form-card fade-up delay-1" id="contactForm" novalidate>
+        <h3>Kostenlose Beratung anfragen</h3>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="firstname">Vorname <span class="req">*</span></label>
+            <input type="text" id="firstname" name="firstname" required autocomplete="given-name" aria-required="true">
+          </div>
+          <div class="field">
+            <label for="lastname">Nachname <span class="req">*</span></label>
+            <input type="text" id="lastname" name="lastname" required autocomplete="family-name" aria-required="true">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">E-Mail <span class="req">*</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email" aria-required="true">
+        </div>
+
+        <div class="field">
+          <label for="phone">Telefon</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
+        </div>
+
+        <div class="field">
+          <label for="topic">Mein Anliegen <span class="req">*</span></label>
+          <select id="topic" name="topic" required aria-required="true">
+            <option value="">Bitte wählen</option>
+            <option>Verkauf einer Immobilie</option>
+            <option>Kauf einer Immobilie</option>
+            <option>Vermietung</option>
+            <option>Wertermittlung</option>
+            <option>Renovierung &amp; Baubegleitung</option>
+            <option>Nießbrauchsrecht</option>
+            <option>Sonstiges</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Nachricht</label>
+          <textarea id="message" name="message" rows="4"></textarea>
+        </div>
+
+        <label class="checkbox-field">
+          <input type="checkbox" required aria-required="true" id="privacy">
+          <span>Ich habe die <a href="#legal">Datenschutz­erklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu. Diese Einwilligung kann ich jederzeit widerrufen.<span class="req"> *</span></span>
+        </label>
+
+        <button type="submit" class="btn btn-primary form-submit">
+          Anfrage senden
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+
+        <p style="font-size:.75rem; color:var(--ink-dim); margin-top:18px; margin-bottom:0;">
+          Wir behandeln Ihre Anfrage vertraulich und melden uns innerhalb von 24 Stunden zurück.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     LEGAL — Impressum & Datenschutz & Barrierefreiheit
+     ========================================= -->
+<section class="legal" id="legal" aria-label="Rechtliche Informationen">
+  <div class="container">
+    <div class="eyebrow fade-up">Rechtliches</div>
+    <h2 class="fade-up" style="margin: 22px 0 30px;">Rechts&shy;sicherheit &amp; <span class="serif-italic">Transparenz</span></h2>
+
+    <div class="legal-tabs" role="tablist">
+      <button class="legal-tab active" role="tab" aria-selected="true" data-tab="impressum">Impressum</button>
+      <button class="legal-tab" role="tab" aria-selected="false" data-tab="datenschutz">Datenschutz</button>
+      <button class="legal-tab" role="tab" aria-selected="false" data-tab="barrierefreiheit">Barrierefreiheit</button>
+      <button class="legal-tab" role="tab" aria-selected="false" data-tab="agb">AGB &amp; Widerruf</button>
+    </div>
+
+    <div class="legal-panel active" id="panel-impressum" role="tabpanel">
+      <h3>Angaben gemäß § 5 TMG</h3>
+      <div class="imp-block">
+        <p><strong>InteReal® GmbH &amp; Co. KG</strong></p>
+        <p>Rethelstr. 123<br>40237 Düsseldorf<br>Deutschland</p>
+      </div>
+
+      <h3>Vertreten durch</h3>
+      <p>Persönlich haftende Gesellschafterin: InteReal® GmbH<br>
+      Geschäftsführerin: <strong>Vivien Mann M.A.</strong></p>
+
+      <h3>Kontakt</h3>
+      <p>Telefon: <a href="tel:+4921168785449">+49 (0) 211 68 78 54 49</a><br>
+      E-Mail: <a href="mailto:oleg.korolev@intereal.de">oleg.korolev@intereal.de</a></p>
+
+      <h3>Registereintrag</h3>
+      <p>Registergericht: Amtsgericht Düsseldorf, HRA 24720<br>
+      Persönlich haftende Gesellschafterin: InteReal® GmbH<br>
+      Registergericht: Amtsgericht Düsseldorf, HRB 82062</p>
+
+      <h3>Umsatzsteuer-ID</h3>
+      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br>
+      <strong>DE 317 465 361</strong></p>
+
+      <h3>Berufsrechtliche Angaben</h3>
+      <p>Gewerbe-Erlaubnis nach <strong>§ 34c GewO</strong> der Stadt Düsseldorf, Nr. 131/2017<br>
+      Zuständige Aufsichtsbehörde: Stadt Düsseldorf, Ordnungsamt</p>
+
+      <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+      <p>Vivien Mann M.A.<br>Rethelstr. 123, 40237 Düsseldorf</p>
+
+      <h3>Streitschlichtung</h3>
+      <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr</a>. Unsere E-Mail-Adresse finden Sie oben im Impressum.</p>
+      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucher­schlichtungs­stelle teilzunehmen.</p>
+
+      <h3>Haftung für Inhalte</h3>
+      <p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+
+      <h3>Haftung für Links</h3>
+      <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.</p>
+
+      <h3>Urheberrecht</h3>
+      <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+    </div>
+
+    <div class="legal-panel" id="panel-datenschutz" role="tabpanel">
+      <h3>Datenschutz auf einen Blick</h3>
+      <h4>Allgemeine Hinweise</h4>
+      <p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.</p>
+
+      <h3>Verantwortliche Stelle</h3>
+      <div class="imp-block">
+        <p>Verantwortlich i.S.d. DSGVO:</p>
+        <p><strong>InteReal® GmbH &amp; Co. KG</strong><br>
+        Rethelstr. 123, 40237 Düsseldorf<br>
+        Geschäftsführerin: Vivien Mann M.A.<br>
+        E-Mail: oleg.korolev@intereal.de</p>
+      </div>
+
+      <h3>Datenerfassung auf dieser Website</h3>
+      <h4>Cookies</h4>
+      <p>Unsere Website verwendet so genannte „Cookies". Cookies sind kleine Textdateien und richten auf Ihrem Endgerät keinen Schaden an. Sie werden entweder vorübergehend für die Dauer einer Sitzung (Session-Cookies) oder dauerhaft (permanente Cookies) auf Ihrem Endgerät gespeichert.</p>
+      <p>Die Speicherung erfolgt auf Grundlage von <strong>Art. 6 Abs. 1 lit. f DSGVO</strong> (berechtigtes Interesse) für technisch notwendige Cookies, sowie auf Grundlage Ihrer Einwilligung (<strong>Art. 6 Abs. 1 lit. a DSGVO</strong>) für alle anderen Cookies. Sie können Ihre Einwilligung jederzeit über die Cookie-Einstellungen widerrufen.</p>
+
+      <h4>Server-Log-Dateien</h4>
+      <p>Der Provider der Seiten erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind:</p>
+      <ul>
+        <li>Browsertyp und Browserversion</li>
+        <li>verwendetes Betriebssystem</li>
+        <li>Referrer URL</li>
+        <li>Hostname des zugreifenden Rechners</li>
+        <li>Uhrzeit der Serveranfrage</li>
+        <li>IP-Adresse (anonymisiert)</li>
+      </ul>
+
+      <h4>Kontaktformular</h4>
+      <p>Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrage­formular inklusive der von Ihnen dort angegebenen Kontakt­daten zwecks Bearbeitung der Anfrage und für den Fall von Anschluss­fragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
+      <p>Rechtsgrundlage: <strong>Art. 6 Abs. 1 lit. a DSGVO</strong> (Einwilligung) bzw. <strong>Art. 6 Abs. 1 lit. b DSGVO</strong> (vorvertragliche Maßnahmen).</p>
+
+      <h3>Ihre Rechte</h3>
+      <p>Sie haben jederzeit das Recht:</p>
+      <ul>
+        <li>Auskunft über Ihre bei uns gespeicherten Daten zu erhalten (Art. 15 DSGVO)</li>
+        <li>Berichtigung unrichtiger Daten zu verlangen (Art. 16 DSGVO)</li>
+        <li>Löschung Ihrer Daten zu verlangen (Art. 17 DSGVO)</li>
+        <li>Einschränkung der Verarbeitung zu verlangen (Art. 18 DSGVO)</li>
+        <li>Datenübertragbarkeit zu verlangen (Art. 20 DSGVO)</li>
+        <li>Widerspruch gegen die Verarbeitung einzulegen (Art. 21 DSGVO)</li>
+        <li>Beschwerde bei einer Aufsichtsbehörde einzulegen</li>
+      </ul>
+      <p>Zuständige Aufsichtsbehörde: Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2-4, 40213 Düsseldorf.</p>
+
+      <h3>SSL-/TLS-Verschlüsselung</h3>
+      <p>Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers von „http://" auf „https://" wechselt.</p>
+
+      <h3>Hosting</h3>
+      <p>Diese Website wird bei einem Hoster in der EU gehostet. Die Verarbeitung erfolgt auf Grundlage berechtigter Interessen (Art. 6 Abs. 1 lit. f DSGVO) zur sicheren, schnellen und effizienten Bereitstellung dieses Online-Angebots.</p>
+    </div>
+
+    <div class="legal-panel" id="panel-barrierefreiheit" role="tabpanel">
+      <h3>Erklärung zur Barrierefreiheit</h3>
+      <p>InteReal® bemüht sich, seine Website im Einklang mit dem <strong>Barrierefreiheits­stärkungs­gesetz (BFSG)</strong> und der <strong>WCAG 2.1 (Level AA)</strong> barrierefrei zugänglich zu machen.</p>
+
+      <h3>Barrierefreiheits-Funktionen</h3>
+      <p>Diese Website bietet folgende eingebaute Bedienungs­hilfen, die über den Knopf rechts unten (♿) jederzeit aktiviert werden können:</p>
+      <ul>
+        <li><strong>Schriftgrößen-Anpassung</strong> — Vergrößerung des Textes um 110 %, 125 % oder 150 %</li>
+        <li><strong>Hoher Kontrast</strong> — Schwarz-Weiß-Modus mit verstärkten Goldakzenten</li>
+        <li><strong>Links unterstreichen</strong> — Alle Links werden deutlich sichtbar unterstrichen</li>
+        <li><strong>Animationen reduzieren</strong> — Bewegungen werden minimiert (Vestibulär-Sicherheit)</li>
+        <li><strong>Buchstaben-Abstand</strong> — Erhöhter Abstand für bessere Lesbarkeit</li>
+        <li><strong>Zurücksetzen</strong> — Alle Einstellungen mit einem Klick zurücksetzen</li>
+      </ul>
+
+      <h3>Tastatur-Navigation</h3>
+      <p>Die gesamte Website ist vollständig über die Tastatur bedienbar:</p>
+      <ul>
+        <li><strong>Tab</strong> — Zum nächsten Element</li>
+        <li><strong>Shift + Tab</strong> — Zum vorherigen Element</li>
+        <li><strong>Enter / Leertaste</strong> — Element aktivieren</li>
+        <li><strong>Esc</strong> — Dialoge / Menüs schließen</li>
+      </ul>
+      <p>Ein „Zum Hauptinhalt springen"-Link erscheint, sobald Sie die Tab-Taste drücken.</p>
+
+      <h3>Technische Konformität</h3>
+      <ul>
+        <li>Semantisches HTML5</li>
+        <li>ARIA-Rollen und -Labels für Screenreader</li>
+        <li>Ausreichende Farbkontraste (mindestens 4.5:1 für Fließtext)</li>
+        <li>Skalierbare Schriftgrößen ohne Funktionsverlust bis 200 %</li>
+        <li>Respektiert die System­einstellung „prefers-reduced-motion"</li>
+        <li>Alle Bilder mit Alternativtexten versehen</li>
+        <li>Formulare mit zugeordneten Labels und Fehlermeldungen</li>
+      </ul>
+
+      <h3>Feedback &amp; Kontakt</h3>
+      <p>Wir bemühen uns, allen Nutzerinnen und Nutzern den bestmöglichen Zugang zu unseren Inhalten zu ermöglichen. Sollten Ihnen dennoch Barrieren begegnen, kontaktieren Sie uns bitte:</p>
+      <div class="imp-block">
+        <p>E-Mail: <a href="mailto:oleg.korolev@intereal.de">oleg.korolev@intereal.de</a><br>
+        Telefon: <a href="tel:+4921168785449">+49 (0) 211 68 78 54 49</a></p>
+      </div>
+
+      <h3>Durchsetzungs­verfahren</h3>
+      <p>Sollten Sie auf Antworten unsererseits nicht zufriedenstellend reagieren, können Sie sich an die Durchsetzungs­stelle für das BFSG bzw. an die zuständige Schlichtungsstelle wenden.</p>
+    </div>
+
+    <div class="legal-panel" id="panel-agb" role="tabpanel">
+      <h3>Allgemeine Geschäftsbedingungen (Auszug)</h3>
+      <h4>1. Geltungsbereich</h4>
+      <p>Diese AGB gelten für alle Verträge zwischen der InteReal® GmbH &amp; Co. KG (im Folgenden „Makler") und ihren Auftraggebern (im Folgenden „Kunde") über die Vermittlung oder den Nachweis der Gelegenheit zum Abschluss von Verträgen über Immobilien.</p>
+
+      <h4>2. Maklerprovision</h4>
+      <p>Bei erfolgreicher Vermittlung erhält der Makler eine Provision nach Vereinbarung gemäß den gesetzlichen Vorgaben (§ 656c BGB – Aufteilung der Maklerprovision im Verbraucher­geschäft beim Kauf einer Wohnung oder eines Einfamilien­hauses).</p>
+
+      <h4>3. Aufklärungspflicht</h4>
+      <p>Der Kunde verpflichtet sich, den Makler unverzüglich über jeden Vertragsabschluss zu informieren, der innerhalb der Vertragslaufzeit oder innerhalb von 12 Monaten danach mit von dem Makler nachgewiesenen Interessenten zustande kommt.</p>
+
+      <h3>Widerrufsbelehrung für Verbraucher</h3>
+      <h4>Widerrufsrecht</h4>
+      <p>Sie haben das Recht, binnen <strong>14 Tagen</strong> ohne Angabe von Gründen einen mit uns geschlossenen Maklervertrag zu widerrufen. Die Widerrufsfrist beträgt 14 Tage ab dem Tag des Vertrags­abschlusses.</p>
+
+      <h4>Folgen des Widerrufs</h4>
+      <p>Wenn Sie den Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf des Vertrages bei uns eingegangen ist.</p>
+
+      <h4>Muster-Widerrufsformular</h4>
+      <p>An InteReal® GmbH &amp; Co. KG, Rethelstr. 123, 40237 Düsseldorf, E-Mail: oleg.korolev@intereal.de:</p>
+      <p>„Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung (*) – Bestellt am (*)/erhalten am (*) – Name des/der Verbraucher(s) – Anschrift des/der Verbraucher(s) – Unterschrift des/der Verbraucher(s) – Datum (*) Unzutreffendes streichen."</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================
+     FOOTER
+     ========================================= -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>InteReal<sup>®</sup></h2>
+        <p>Ihr Immobilienprofi in Düsseldorf. Persönlich, diskret, professionell – seit 2017. Regional und international.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/OlegKorolevremaxdus" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/intereal_duesseldorf/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer-list">
+          <li><a href="#about">Über uns</a></li>
+          <li><a href="#timeline">Geschichte</a></li>
+          <li><a href="#services">Leistungen</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#contact">Beratung</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Leistungen</h4>
+        <ul class="footer-list">
+          <li><a href="#services">Verkauf</a></li>
+          <li><a href="#services">Vermietung</a></li>
+          <li><a href="#services">Wertermittlung</a></li>
+          <li><a href="#services">Renovierung</a></li>
+          <li><a href="#services">Baubegleitung</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Kontakt</h4>
+        <p><strong>InteReal® GmbH &amp; Co. KG</strong></p>
+        <p>Firmensitz: Rethelstraße 123<br>Verkaufsbüro: Rethelstraße 100<br>40237 Düsseldorf</p>
+        <p class="accent" style="margin-top:14px;"><a href="tel:+4921168785449">+49 (0) 211 68 78 54 49</a></p>
+        <p class="accent"><a href="mailto:oleg.korolev@intereal.de">oleg.korolev@intereal.de</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2017–<span id="year">2026</span> InteReal® GmbH &amp; Co. KG. Alle Rechte vorbehalten.</div>
+      <div class="legal-links">
+        <a href="#legal" data-tab-jump="impressum">Impressum</a>
+        <a href="#legal" data-tab-jump="datenschutz">Datenschutz</a>
+        <a href="#legal" data-tab-jump="barrierefreiheit">Barrierefreiheit</a>
+        <a href="#legal" data-tab-jump="agb">AGB</a>
+        <a href="#" id="cookie-reset">Cookie-Einstellungen</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================
+     COOKIE BANNER
+     ========================================= -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-labelledby="cookieTitle" aria-modal="false">
+  <h3 id="cookieTitle">Wir respektieren Ihre Privatsphäre</h3>
+  <p>Wir verwenden Cookies, um Ihnen das beste Erlebnis auf unserer Website zu bieten. Notwendige Cookies sind für den Betrieb erforderlich. Andere helfen uns, die Website zu verbessern – die Wahl liegt bei Ihnen.</p>
+
+  <div class="cookie-options">
+    <label class="cookie-option">
+      <input type="checkbox" checked disabled>
+      <span><strong>Notwendig</strong> · Technisch erforderlich (immer aktiv)</span>
+    </label>
+    <label class="cookie-option">
+      <input type="checkbox" id="cookieAnalytics">
+      <span><strong>Statistik</strong> · Anonyme Nutzungsanalyse</span>
+    </label>
+    <label class="cookie-option">
+      <input type="checkbox" id="cookieMarketing">
+      <span><strong>Marketing</strong> · Personalisierte Inhalte</span>
+    </label>
+  </div>
+
+  <div class="cookie-actions">
+    <button class="btn btn-ghost" id="cookieDecline">Nur Notwendige</button>
+    <button class="btn btn-primary" id="cookieAccept">Auswahl akzeptieren</button>
+  </div>
+</div>
+
+<!-- =========================================
+     ACCESSIBILITY WIDGET — Bedienungshilfe
+     ========================================= -->
+<button class="a11y-toggle" id="a11yToggle" aria-label="Bedienungshilfen öffnen" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2zm-7-3v0z"/></svg>
+</button>
+
+<aside class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle">
+  <h3 id="a11yTitle">Bedienungshilfen</h3>
+  <div class="sub">Barrierefreie Anpassungen</div>
+
+  <div class="a11y-option">
+    <div class="a11y-option-head">
+      <span>Schriftgröße</span>
+    </div>
+    <div class="a11y-control" data-group="font">
+      <button class="a11y-btn active" data-value="1" aria-label="Schrift normal">A</button>
+      <button class="a11y-btn" data-value="1.1" aria-label="Schrift 110%">A+</button>
+      <button class="a11y-btn" data-value="1.25" aria-label="Schrift 125%">A++</button>
+      <button class="a11y-btn" data-value="1.5" aria-label="Schrift 150%">A+++</button>
+    </div>
+  </div>
+
+  <div class="a11y-option">
+    <div class="a11y-option-head">
+      <span>Kontrast</span>
+    </div>
+    <div class="a11y-control" data-group="contrast">
+      <button class="a11y-btn active" data-value="normal">Normal</button>
+      <button class="a11y-btn" data-value="high">Hoher Kontrast</button>
+    </div>
+  </div>
+
+  <div class="a11y-option">
+    <div class="a11y-option-head">
+      <span>Buchstaben-Abstand</span>
+    </div>
+    <div class="a11y-control" data-group="spacing">
+      <button class="a11y-btn active" data-value="1">Normal</button>
+      <button class="a11y-btn" data-value="3">Erhöht</button>
+      <button class="a11y-btn" data-value="6">Stark erhöht</button>
+    </div>
+  </div>
+
+  <div class="a11y-option">
+    <div class="a11y-option-head">
+      <span>Links</span>
+    </div>
+    <div class="a11y-control" data-group="links">
+      <button class="a11y-btn active" data-value="normal">Standard</button>
+      <button class="a11y-btn" data-value="underlined">Unterstrichen</button>
+    </div>
+  </div>
+
+  <div class="a11y-option">
+    <div class="a11y-option-head">
+      <span>Animationen</span>
+    </div>
+    <div class="a11y-control" data-group="motion">
+      <button class="a11y-btn active" data-value="normal">Normal</button>
+      <button class="a11y-btn" data-value="reduced">Reduziert</button>
+    </div>
+  </div>
+
+  <button class="a11y-reset" id="a11yReset">Alle Einstellungen zurücksetzen</button>
+</aside>
+
+<!-- =========================================
+     JAVASCRIPT
+     ========================================= -->
+<script>
+// =====================================
+// Year
+// =====================================
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// =====================================
+// Navigation scroll effect
+// =====================================
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// =====================================
+// Mobile menu
+// =====================================
+const navToggle = document.getElementById('navToggle');
+navToggle.addEventListener('click', () => {
+  const open = document.body.classList.toggle('nav-open');
+  navToggle.setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('.mobile-menu a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.body.classList.remove('nav-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// =====================================
+// Hero word rotator
+// =====================================
+const rotator = document.querySelector('.rotator');
+if (rotator) {
+  const items = rotator.querySelectorAll('span');
+  let i = 0;
+  setInterval(() => {
+    items[i].classList.remove('active');
+    i = (i + 1) % items.length;
+    items[i].classList.add('active');
+  }, 2800);
+}
+
+// =====================================
+// Stat counters
+// =====================================
+const counters = document.querySelectorAll('.count');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = +el.dataset.target;
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 40));
+      const tick = () => {
+        current += step;
+        if (current >= target) { el.textContent = target; return; }
+        el.textContent = current;
+        requestAnimationFrame(tick);
+      };
+      tick();
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.3 });
+counters.forEach(c => counterObserver.observe(c));
+
+// =====================================
+// Fade-up on scroll
+// =====================================
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('inview');
+      fadeObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+// =====================================
+// Legal tabs
+// =====================================
+document.querySelectorAll('.legal-tab').forEach(tab => {
+  tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+});
+function switchTab(name) {
+  document.querySelectorAll('.legal-tab').forEach(t => {
+    const on = t.dataset.tab === name;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on);
+  });
+  document.querySelectorAll('.legal-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'panel-' + name);
+  });
+}
+// Footer legal jump links
+document.querySelectorAll('[data-tab-jump]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    setTimeout(() => switchTab(link.dataset.tabJump), 100);
+  });
+});
+
+// =====================================
+// Smooth scroll
+// =====================================
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if (id === '#') return;
+    const t = document.querySelector(id);
+    if (t) {
+      e.preventDefault();
+      t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// =====================================
+// COOKIE BANNER (DSGVO)
+// =====================================
+const banner = document.getElementById('cookieBanner');
+const COOKIE_KEY = 'intereal_cookie_consent_v1';
+
+function showBanner() {
+  setTimeout(() => banner.classList.add('show'), 1200);
+}
+function hideBanner() { banner.classList.remove('show'); }
+
+function saveConsent(analytics, marketing) {
+  localStorage.setItem(COOKIE_KEY, JSON.stringify({
+    necessary: true, analytics, marketing,
+    date: new Date().toISOString()
+  }));
+  hideBanner();
+}
+
+document.getElementById('cookieAccept').addEventListener('click', () => {
+  saveConsent(
+    document.getElementById('cookieAnalytics').checked,
+    document.getElementById('cookieMarketing').checked
+  );
+});
+document.getElementById('cookieDecline').addEventListener('click', () => {
+  saveConsent(false, false);
+});
+document.getElementById('cookie-reset').addEventListener('click', (e) => {
+  e.preventDefault();
+  localStorage.removeItem(COOKIE_KEY);
+  showBanner();
+});
+
+try {
+  if (!localStorage.getItem(COOKIE_KEY)) showBanner();
+} catch (e) {
+  showBanner();
+}
+
+// =====================================
+// ACCESSIBILITY WIDGET
+// =====================================
+const a11yToggle = document.getElementById('a11yToggle');
+const a11yPanel = document.getElementById('a11yPanel');
+const A11Y_KEY = 'intereal_a11y_v1';
+
+a11yToggle.addEventListener('click', () => {
+  const open = a11yPanel.classList.toggle('open');
+  a11yToggle.setAttribute('aria-expanded', open);
+});
+
+// Close on Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && a11yPanel.classList.contains('open')) {
+    a11yPanel.classList.remove('open');
+    a11yToggle.setAttribute('aria-expanded', 'false');
+    a11yToggle.focus();
+  }
+});
+
+// Apply settings
+function applyA11y(settings) {
+  document.documentElement.style.setProperty('--a11y-font', settings.font);
+  document.documentElement.style.setProperty('--a11y-spacing', settings.spacing);
+  document.documentElement.setAttribute('data-a11y-contrast', settings.contrast);
+  document.documentElement.setAttribute('data-a11y-links', settings.links);
+  document.documentElement.setAttribute('data-a11y-motion', settings.motion);
+
+  document.querySelectorAll('.a11y-control').forEach(group => {
+    const name = group.dataset.group;
+    const value = String(settings[name]);
+    group.querySelectorAll('.a11y-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.value === value);
+    });
+  });
+}
+
+const DEFAULT_A11Y = { font:'1', spacing:'1', contrast:'normal', links:'normal', motion:'normal' };
+let a11ySettings = DEFAULT_A11Y;
+try {
+  const saved = localStorage.getItem(A11Y_KEY);
+  if (saved) a11ySettings = { ...DEFAULT_A11Y, ...JSON.parse(saved) };
+} catch (e) {}
+applyA11y(a11ySettings);
+
+document.querySelectorAll('.a11y-control').forEach(group => {
+  const name = group.dataset.group;
+  group.querySelectorAll('.a11y-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      a11ySettings[name] = btn.dataset.value;
+      applyA11y(a11ySettings);
+      try { localStorage.setItem(A11Y_KEY, JSON.stringify(a11ySettings)); } catch (e) {}
+    });
+  });
+});
+
+document.getElementById('a11yReset').addEventListener('click', () => {
+  a11ySettings = { ...DEFAULT_A11Y };
+  applyA11y(a11ySettings);
+  try { localStorage.removeItem(A11Y_KEY); } catch (e) {}
+});
+
+// =====================================
+// Contact form (demo)
+// =====================================
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const valid = form.checkValidity();
+  if (!valid) { form.reportValidity(); return; }
+
+  const submit = form.querySelector('button[type="submit"]');
+  const original = submit.innerHTML;
+  submit.innerHTML = 'Anfrage wird gesendet…';
+  submit.disabled = true;
+
+  setTimeout(() => {
+    submit.innerHTML = '✓ Vielen Dank — wir melden uns!';
+    submit.style.background = 'var(--success)';
+    form.reset();
+    setTimeout(() => {
+      submit.innerHTML = original;
+      submit.disabled = false;
+      submit.style.background = '';
+    }, 4000);
+  }, 900);
+});
+</script>
+
+</body>
+</html>
